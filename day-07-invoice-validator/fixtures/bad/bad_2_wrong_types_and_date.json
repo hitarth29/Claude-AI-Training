@@ -1,0 +1,38 @@
+{
+  "invoice_number": "TN/26-27/0087",
+  "issue_date": "18/08/2026",
+  "due_date": "2026-09-17",
+  "payment_terms": "Net 30",
+  "vendor_name": "TechNova Solutions Pvt Ltd",
+  "vendor_address": "5th Floor, Prestige Tech Park, Bengaluru, Karnataka 560103",
+  "vendor_gstin": "29AABCT3518Q1ZV",
+  "vendor_pan": "AABCT3518Q",
+  "customer_name": "Bharat Retail Ltd",
+  "customer_gstin": "07AAACB1234D1Z9",
+  "place_of_supply": "Delhi",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Software development services",
+      "hsn_sac": "998314",
+      "quantity": "1",
+      "unit_price": 375000.0,
+      "amount": 375000.0
+    },
+    {
+      "description": "IT consulting (hours)",
+      "hsn_sac": "998313",
+      "quantity": 40,
+      "unit_price": 2512.5,
+      "amount": 100500.0
+    }
+  ],
+  "subtotal": null,
+  "discount_amount": null,
+  "taxable_value": 475500.0,
+  "cgst_amount": null,
+  "sgst_amount": null,
+  "igst_amount": 85590.0,
+  "round_off": null,
+  "total": "₹5,61,090.00"
+}

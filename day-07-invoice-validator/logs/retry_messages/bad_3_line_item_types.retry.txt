@@ -1,0 +1,54 @@
+Your previous response failed validation with 2 problems.
+
+Problems:
+1. [schema] /line_items/0/hsn_sac: Expected string or null, got number (7214).
+   Fix: Use a JSON string in quotes (e.g. HSN/SAC codes keep leading zeros).
+2. [schema] /line_items/1/description: Expected string, got null (null).
+   Fix: Use a JSON string in quotes (e.g. HSN/SAC codes keep leading zeros).
+
+Previous response:
+<previous_response>
+{
+  "invoice_number": "GBS/0561",
+  "issue_date": "2026-09-03",
+  "due_date": null,
+  "payment_terms": "Payment within 30 days",
+  "vendor_name": "GUPTA BROTHERS STEEL",
+  "vendor_address": "Plot 14, Industrial Area, Howrah, Kolkata, West Bengal 711101",
+  "vendor_gstin": "19AAAFG9876K1ZP",
+  "vendor_pan": "AAAFG9876K",
+  "customer_name": "Rathi Constructions",
+  "customer_gstin": "19AAEFR2468H1Z3",
+  "place_of_supply": "West Bengal",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "TMT Bar 12mm",
+      "hsn_sac": 7214,
+      "quantity": 5,
+      "unit_price": 58000.0,
+      "amount": 290000.0
+    },
+    {
+      "description": null,
+      "hsn_sac": "9965",
+      "quantity": 1,
+      "unit_price": 4500.0,
+      "amount": 4500.0
+    }
+  ],
+  "subtotal": null,
+  "discount_amount": null,
+  "taxable_value": 294500.0,
+  "cgst_amount": 26505.0,
+  "sgst_amount": 26505.0,
+  "igst_amount": null,
+  "round_off": null,
+  "total": 347510.0
+}
+</previous_response>
+
+Return the COMPLETE corrected JSON object and nothing else:
+- no prose, no markdown fences, no keys outside the schema;
+- every schema key present, using null for values not printed on the invoice;
+- change only what the problems above require; keep every other value exactly as it was.

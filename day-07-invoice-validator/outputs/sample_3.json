@@ -1,0 +1,38 @@
+{
+  "invoice_number": "LE/0912",
+  "issue_date": "2026-11-02",
+  "due_date": null,
+  "payment_terms": "Paid in cash",
+  "vendor_name": "LAKSHMI ELECTRICALS",
+  "vendor_address": "45 Usman Road, T. Nagar, Chennai, Tamil Nadu 600017",
+  "vendor_gstin": "33AABCL4521M1Z8",
+  "vendor_pan": null,
+  "customer_name": "Ramesh Iyer",
+  "customer_gstin": null,
+  "place_of_supply": "Tamil Nadu",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Ceiling Fan 1200mm",
+      "hsn_sac": "8414",
+      "quantity": 2,
+      "unit_price": 2150.0,
+      "amount": 4300.0
+    },
+    {
+      "description": "LED Bulb 9W",
+      "hsn_sac": "8539",
+      "quantity": 12,
+      "unit_price": 135.55,
+      "amount": 1626.6
+    }
+  ],
+  "subtotal": 5926.6,
+  "discount_amount": 300.0,
+  "taxable_value": 5626.6,
+  "cgst_amount": 506.39,
+  "sgst_amount": 506.39,
+  "igst_amount": null,
+  "round_off": -0.38,
+  "total": 6639.0
+}

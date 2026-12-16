@@ -1,0 +1,38 @@
+{
+  "invoice_number": "218",
+  "issue_date": "2026-11-05",
+  "due_date": null,
+  "payment_terms": null,
+  "vendor_name": "SHARMA TAILORS",
+  "vendor_address": "12 Johari Bazaar, Jaipur, Rajasthan 302003",
+  "vendor_gstin": null,
+  "vendor_pan": "BKQPS4410R",
+  "customer_name": "Mrs. Anita Verma",
+  "customer_gstin": null,
+  "place_of_supply": "Rajasthan",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Sherwani stitching",
+      "hsn_sac": null,
+      "quantity": 1,
+      "unit_price": 6500,
+      "amount": 6500
+    },
+    {
+      "description": "Alteration (pieces)",
+      "hsn_sac": null,
+      "quantity": 3,
+      "unit_price": 250,
+      "amount": 750
+    }
+  ],
+  "subtotal": 7250,
+  "discount_amount": null,
+  "taxable_value": null,
+  "cgst_amount": null,
+  "sgst_amount": null,
+  "igst_amount": null,
+  "round_off": null,
+  "total": 7250
+}

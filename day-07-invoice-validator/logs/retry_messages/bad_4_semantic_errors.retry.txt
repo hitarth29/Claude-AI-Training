@@ -1,0 +1,58 @@
+Your previous response failed validation with 4 problems.
+
+Problems:
+1. [semantic] /vendor_gstin: "33AABCL4521M1Z" is not a valid 15-character GSTIN.
+   Fix: Copy the GSTIN exactly as printed (15 characters, no spaces) or use null.
+2. [semantic] /line_items/0/amount: amount 4000 does not equal quantity x unit_price (2 x 2150 = 4300).
+   Fix: Re-read this line from the invoice and correct quantity, unit_price or amount.
+3. [semantic] /igst_amount: IGST and CGST/SGST are both filled; an invoice has one or the other.
+   Fix: Keep only the tax type printed on the invoice and set the others to null.
+4. [semantic] /total: total 6693 does not reconcile: base 5626.6 + taxes + round_off = 7651.78.
+   Fix: Re-read the grand total and tax amounts from the invoice. Exclude previous balances; do not subtract advances.
+
+Previous response:
+<previous_response>
+{
+  "invoice_number": "LE/0912",
+  "issue_date": "2026-11-02",
+  "due_date": null,
+  "payment_terms": "Paid in cash",
+  "vendor_name": "LAKSHMI ELECTRICALS",
+  "vendor_address": "45 Usman Road, T. Nagar, Chennai, Tamil Nadu 600017",
+  "vendor_gstin": "33AABCL4521M1Z",
+  "vendor_pan": null,
+  "customer_name": "Ramesh Iyer",
+  "customer_gstin": null,
+  "place_of_supply": "Tamil Nadu",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Ceiling Fan 1200mm",
+      "hsn_sac": "8414",
+      "quantity": 2,
+      "unit_price": 2150.0,
+      "amount": 4000.0
+    },
+    {
+      "description": "LED Bulb 9W",
+      "hsn_sac": "8539",
+      "quantity": 12,
+      "unit_price": 135.55,
+      "amount": 1626.6
+    }
+  ],
+  "subtotal": 5926.6,
+  "discount_amount": 300.0,
+  "taxable_value": 5626.6,
+  "cgst_amount": 506.39,
+  "sgst_amount": 506.39,
+  "igst_amount": 1012.78,
+  "round_off": -0.38,
+  "total": 6693.0
+}
+</previous_response>
+
+Return the COMPLETE corrected JSON object and nothing else:
+- no prose, no markdown fences, no keys outside the schema;
+- every schema key present, using null for values not printed on the invoice;
+- change only what the problems above require; keep every other value exactly as it was.

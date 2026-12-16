@@ -1,0 +1,38 @@
+{
+  "invoice_number": "SGT/2026-27/0143",
+  "issue_date": "2026-04-12",
+  "due_date": "2026-04-27",
+  "payment_terms": "Net 15",
+  "vendor_name": "SHREE GANESH TRADERS",
+  "vendor_address": "21 Laxmi Road, Pune, Maharashtra 411030",
+  "vendor_gstin": "27ABCDE1234F1Z5",
+  "vendor_pan": "ABCDE1234F",
+  "customer_name": "Kulkarni Stores Pvt Ltd",
+  "customer_gstin": "27PQRSX5678L1Z2",
+  "place_of_supply": "Maharashtra",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Basmati Rice 25kg bag",
+      "hsn_sac": "1006",
+      "quantity": 10,
+      "unit_price": 2450.0,
+      "amount": 24500.0
+    },
+    {
+      "description": "Toor Dal 50kg bag",
+      "hsn_sac": "0713",
+      "quantity": 5,
+      "unit_price": 5280.0,
+      "amount": 26400.0
+    }
+  ],
+  "subtotal": null,
+  "discount_amount": null,
+  "taxable_value": 50900.0,
+  "cgst_amount": 1272.5,
+  "sgst_amount": 1272.5,
+  "igst_amount": null,
+  "round_off": null,
+  "total": 53445.0
+}

@@ -1,0 +1,38 @@
+{
+  "invoice_number": "GBS/0561",
+  "issue_date": "2026-09-03",
+  "due_date": null,
+  "payment_terms": "Payment within 30 days",
+  "vendor_name": "GUPTA BROTHERS STEEL",
+  "vendor_address": "Plot 14, Industrial Area, Howrah, Kolkata, West Bengal 711101",
+  "vendor_gstin": "19AAAFG9876K1ZP",
+  "vendor_pan": "AAAFG9876K",
+  "customer_name": "Rathi Constructions",
+  "customer_gstin": "19AAEFR2468H1Z3",
+  "place_of_supply": "West Bengal",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "TMT Bar 12mm",
+      "hsn_sac": 7214,
+      "quantity": 5,
+      "unit_price": 58000.0,
+      "amount": 290000.0
+    },
+    {
+      "description": null,
+      "hsn_sac": "9965",
+      "quantity": 1,
+      "unit_price": 4500.0,
+      "amount": 4500.0
+    }
+  ],
+  "subtotal": null,
+  "discount_amount": null,
+  "taxable_value": 294500.0,
+  "cgst_amount": 26505.0,
+  "sgst_amount": 26505.0,
+  "igst_amount": null,
+  "round_off": null,
+  "total": 347510.0
+}
