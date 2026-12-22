@@ -1,0 +1,6 @@
+{
+  "type": "tool_result",
+  "tool_use_id": "toolu_EXAMPLE_ID",
+  "is_error": true,
+  "content": "{\n  \"status\": \"error\",\n  \"error_type\": \"invalid_input\",\n  \"retryable\": true,\n  \"attempts_remaining\": 2,\n  \"message\": \"3 fields failed validation. Nothing was stored.\",\n  \"issues\": [\n    {\n      \"path\": \"/line_items/0/quantity\",\n      \"problem\": \"Expected number or null, got string (\\\"1\\\").\",\n      \"fix\": \"Use a plain JSON number: no quotes, currency symbol or commas.\"\n    },\n    {\n      \"path\": \"/total\",\n      \"problem\": \"Expected number or null, got string (\\\"₹5,61,090.00\\\").\",\n      \"fix\": \"Use a plain JSON number: no quotes, currency symbol or commas.\"\n    },\n    {\n      \"path\": \"/issue_date\",\n      \"problem\": \"\\\"18/08/2026\\\" is not a valid ISO date (YYYY-MM-DD).\",\n      \"fix\": \"Convert to YYYY-MM-DD. Indian invoices are day-first (dd/mm/yyyy).\"\n    }\n  ],\n  \"next_step\": \"Correct only the fields listed in 'issues' and call submit_invoice_extraction again with the complete object.\"\n}"
+}

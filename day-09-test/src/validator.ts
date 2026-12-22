@@ -43,14 +43,14 @@ export function validate(output: unknown): ValidationError[] {
 
   const record = output as Record<string, unknown>;
 
-  // 1. Check all required fields are present (po_number may be null)
+  // Check all required fields here 
   for (const field of REQUIRED_FIELDS) {
     if (!(field in record) || record[field] === undefined) {
       errors.push({ field, reason: "Missing required field." });
     }
   }
 
-  // 2. Check top-level types and formats
+  // Check top-level types and formats
   if ("invoice_number" in record && typeof record.invoice_number !== "string") {
     errors.push({ field: "invoice_number", reason: "Must be a string." });
   }
@@ -96,7 +96,7 @@ export function validate(output: unknown): ValidationError[] {
     errors.push({ field: "total", reason: "Must be a valid number." });
   }
 
-  // 3. Check line_items and total arithmetic
+  // Check line_items and total arithmetic
   if ("line_items" in record) {
     if (!Array.isArray(record.line_items)) {
       errors.push({ field: "line_items", reason: "Must be an array." });
@@ -192,8 +192,6 @@ export function build_retry_message(errors: ValidationError[]): string {
 
 // Stubbed model call (no real API calls)
 export function call_model(_prompt: string, previousOutput: unknown): unknown {
-  // In production, this sends the retry prompt to the LLM and parses the JSON response.
-  // Here it returns the previous output unchanged to demonstrate max-retry escalation.
   return previousOutput;
 }
 

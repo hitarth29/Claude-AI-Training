@@ -1,0 +1,144 @@
+tools/list -> get_order, list_orders_by_customer, cancel_order
+
+tools/call get_order {"order_id":"ORD-1003"}
+isError: false
+{
+  "order_id": "ORD-1003",
+  "customer_id": "CUST-001",
+  "status": "pending",
+  "created_at": "2026-12-20",
+  "currency": "INR",
+  "items": [
+    {
+      "sku": "MN-24",
+      "name": "24-inch monitor",
+      "quantity": 1,
+      "unit_price": 10999
+    }
+  ],
+  "total": 10999
+}
+
+tools/call get_order {"order_id":"1003"}
+isError: true
+{
+  "error_code": "INVALID_INPUT",
+  "message": "Invalid arguments for get_order. Nothing was changed.",
+  "details": [
+    "'order_id' must look like ORD-1001."
+  ],
+  "hint": "Fix the arguments listed in 'details' and call the tool again."
+}
+
+tools/call get_order {"order_id":"ORD-9999"}
+isError: true
+{
+  "error_code": "ORDER_NOT_FOUND",
+  "message": "No order with ID ORD-9999.",
+  "hint": "Check the ID, or call list_orders_by_customer to find it."
+}
+
+tools/call list_orders_by_customer {"customer_id":"CUST-001"}
+isError: false
+{
+  "customer_id": "CUST-001",
+  "customer_name": "Asha Mehta",
+  "total_matches": 3,
+  "orders": [
+    {
+      "order_id": "ORD-1003",
+      "status": "pending",
+      "created_at": "2026-12-20",
+      "total": 10999,
+      "currency": "INR"
+    },
+    {
+      "order_id": "ORD-1002",
+      "status": "shipped",
+      "created_at": "2026-12-12",
+      "total": 1398,
+      "currency": "INR"
+    },
+    {
+      "order_id": "ORD-1001",
+      "status": "delivered",
+      "created_at": "2026-11-28",
+      "total": 1499,
+      "currency": "INR"
+    }
+  ]
+}
+
+tools/call list_orders_by_customer {"customer_id":"CUST-004"}
+isError: false
+{
+  "customer_id": "CUST-004",
+  "customer_name": "Imran Khan",
+  "total_matches": 0,
+  "orders": []
+}
+
+tools/call list_orders_by_customer {"customer_id":"CUST-001","status":"lost","limit":0}
+isError: true
+{
+  "error_code": "INVALID_INPUT",
+  "message": "Invalid arguments for list_orders_by_customer. Nothing was changed.",
+  "details": [
+    "'status' must be one of: pending, processing, shipped, delivered, cancelled.",
+    "'limit' must be >= 1."
+  ],
+  "hint": "Fix the arguments listed in 'details' and call the tool again."
+}
+
+tools/call list_orders_by_customer {"customer_id":"CUST-999"}
+isError: true
+{
+  "error_code": "CUSTOMER_NOT_FOUND",
+  "message": "No customer with ID CUST-999.",
+  "hint": "Ask the user to confirm the customer ID."
+}
+
+tools/call cancel_order {"order_id":"ORD-1003"}
+isError: true
+{
+  "error_code": "INVALID_INPUT",
+  "message": "Invalid arguments for cancel_order. Nothing was changed.",
+  "details": [
+    "'reason' is required."
+  ],
+  "hint": "Fix the arguments listed in 'details' and call the tool again."
+}
+
+tools/call cancel_order {"order_id":"ORD-1002","reason":"Ordered by mistake"}
+isError: true
+{
+  "error_code": "ORDER_NOT_CANCELLABLE",
+  "message": "Order ORD-1002 is 'shipped' and cannot be cancelled.",
+  "hint": "Do not retry. Tell the user; a return may be possible instead."
+}
+
+tools/call cancel_order {"order_id":"ORD-1003","reason":"Ordered by mistake"}
+isError: false
+{
+  "cancelled": true,
+  "order": {
+    "order_id": "ORD-1003",
+    "status": "cancelled",
+    "created_at": "2026-12-20",
+    "total": 10999,
+    "currency": "INR"
+  },
+  "reason": "Ordered by mistake"
+}
+
+tools/call cancel_order {"order_id":"ORD-1003","reason":"Ordered by mistake"}
+isError: true
+{
+  "error_code": "ORDER_NOT_CANCELLABLE",
+  "message": "Order ORD-1003 is 'cancelled' and cannot be cancelled.",
+  "hint": "No action is needed. Tell the user it was already cancelled."
+}
+
+tools/call delete_order -> protocol error: Unknown tool (as expected)
+
+All 12 calls behaved as expected.

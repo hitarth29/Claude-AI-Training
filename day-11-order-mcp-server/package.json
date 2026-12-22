@@ -1,0 +1,21 @@
+{
+  "name": "order-mcp-server",
+  "version": "1.0.0",
+  "description": "Small MCP server for a sample order system (get_order, list_orders_by_customer, cancel_order)",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "test": "tsx src/client-test.ts",
+    "typecheck": "tsc --noEmit",
+    "inspector": "npx -y @modelcontextprotocol/inspector npx tsx src/server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
