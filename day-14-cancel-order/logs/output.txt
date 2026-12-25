@@ -1,0 +1,25 @@
+Call 1: {"order_id":"ORD-13215","reason":"Customer ordered twice"}
+{"order_id":"ORD-13215","status":"cancelled"}
+
+Call 2: {"order_id":"ORD-58911","reason":"Duplicate request"}
+{"isError":true,"code":"ALREADY_CANCELLED","message":"Order ORD-58911 is already cancelled.","next_step":"Do nothing more. Tell the user it was already cancelled.","retryable":false}
+
+Call 3: {"reason":"Wrong item"}
+{"isError":true,"code":"INVALID_INPUT","message":"order_id is missing.","next_step":"Add order_id as ORD- followed by 5 digits (e.g. ORD-12345); ask the user for it, do not guess.","retryable":false}
+
+Call 4: {"order_id":"ORD-68527","reason":"Not needed"}
+{"isError":true,"code":"NOT_FOUND","message":"No order ORD-68527 exists.","next_step":"Ask the user to check the order ID. Do not try other IDs.","retryable":false}
+
+Call 5: {"order_id":"ORD-85242","reason":"Late delivery"}
+{"isError":true,"code":"NOT_CANCELLABLE","message":"Order ORD-85242 cannot be cancelled because its status is 'delivered'.","next_step":"Do not call cancel_order again for this order. Tell the user it is delivered and suggest a return.","retryable":false}
+
+Call 6: {"order_id":"ORD-19877","reason":"Price too high"}
+{"order_id":"ORD-19877","status":"cancelled"}
+
+Call 7: {"order_id":"ord19877","reason":"Address change"}
+{"isError":true,"code":"INVALID_INPUT","message":"order_id \"ord19877\" is not ORD- followed by 5 digits.","next_step":"Send order_id in upper case with the hyphen, e.g. ORD-12345; confirm the number with the user.","retryable":false}
+
+Call 8: {"order_id":"ORD-12186","reason":"   "}
+{"isError":true,"code":"INVALID_INPUT","message":"reason is blank or not text.","next_step":"Add reason as a short sentence saying why; ask the user, do not invent one.","retryable":false}
+
+Final statuses: {"ORD-13215":"cancelled","ORD-58911":"cancelled","ORD-85242":"delivered","ORD-12186":"shipped","ORD-19877":"cancelled"}
